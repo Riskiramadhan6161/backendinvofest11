@@ -26,7 +26,7 @@ model Pembicara {
   events    Event[]
 
   @@map("pembicara")
-}
+}  
 
 model Event {
   id          Int       @id @default(autoincrement())
