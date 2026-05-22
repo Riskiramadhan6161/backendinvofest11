@@ -1,9 +1,18 @@
 import type { Request, Response } from "express";
 import prisma from "../lib/Prisma.js";
 
+// PERBAIKAN: Menyertakan relasi category & pembicara agar frontend tidak crash saat merender tabel
 export const getEvents = async (req: Request, res: Response) => {
   try {
-    const events = await prisma.event.findMany();
+    const events = await prisma.event.findMany({
+      include: {
+        category: true,   // Menyertakan data objek Kategori
+        pembicara: true,  // Menyertakan data objek Pembicara
+      },
+      orderBy: {
+        id: "desc",       // Opsional: Menampilkan event terbaru di urutan paling atas
+      }
+    });
 
     return res.status(200).json(events);
   } catch (error) {
@@ -94,6 +103,7 @@ export const getEventById = async (req: Request, res: Response) => {
     });
   }
 };
+
 export const UpdateEvent = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
